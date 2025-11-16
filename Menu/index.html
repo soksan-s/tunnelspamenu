@@ -1,0 +1,425 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spa Menu & Pricelist — Serenity Spa</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg: #faf8f5;
+            --accent: #c9a07c;
+            --accent-2: #7a5230;
+            --card: #ffffff;
+            --muted: #6b6b6b;
+            --radius: 14px;
+            --max-width: 1100px;
+        }
+
+        *{box-sizing:border-box}
+        body{font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial; margin:0; background:var(--bg); color:#222; line-height:1.45;}
+
+        header{
+            background:linear-gradient(135deg,var(--accent),#d4a57f);
+            color:#fff;
+            padding:20px 16px;
+        }
+
+        .header-inner{
+            max-width:var(--max-width);
+            margin:0 auto;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:14px;
+        }
+
+        /* Nav Responsive */
+        nav{
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            background:transparent;
+            border:1px solid rgba(255,255,255,0.25);
+            color:#fff;
+            padding:8px 12px;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+        .cta{
+            background:#fff;
+            color:var(--accent-2);
+            border:none;
+            padding:10px 14px;
+            border-radius:10px;
+            font-weight:600;
+            cursor:pointer;
+        }
+
+        main{max-width:var(--max-width); margin:20px auto; padding:0 16px;}
+
+        /* Modern cards */
+        .card{
+            background:var(--card);
+            padding:0;
+            border-radius:var(--radius);
+            overflow:hidden;
+            box-shadow:0 4px 14px rgba(0,0,0,0.06);
+            transition:transform .15s ease, box-shadow .15s ease;
+        }
+
+        .card:hover{
+            transform:translateY(-4px);
+            box-shadow:0 10px 26px rgba(0,0,0,0.08);
+        }
+
+        .card-img{
+            width:100%;
+            height:170px;
+            object-fit:cover;
+        }
+
+        .card-body{
+            padding:16px 18px;
+        }
+
+        .card-title{
+            font-weight:600;
+            font-size:1.05rem;
+            color:var(--accent-2);
+        }
+
+        .description{
+            color:var(--muted);
+            font-size:.93rem;
+            margin:8px 0;
+        }
+
+        .price{font-weight:700;}
+
+        .grid,
+        .packages,
+        .beauty{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:18px;
+            margin-top:16px;
+        }
+
+        .section-title{
+            margin-top:30px;
+            margin-bottom:12px;
+            font-size:1.25rem;
+            color:var(--accent-2);
+            font-weight:600;
+        }
+
+        /* ---- Mobile Responsive ---- */
+        @media(max-width:768px){
+
+            header{
+                padding:16px 12px;
+            }
+
+            .header-inner{
+                flex-direction:column;
+                align-items:flex-start;
+            }
+
+            nav{
+                width:100%;
+                justify-content:flex-start;
+                flex-wrap:wrap;
+            }
+
+            .grid,
+            .packages,
+            .beauty{
+                grid-template-columns:1fr;
+            }
+
+            .card-img{
+                height:150px;
+            }
+        }
+
+        @media(max-width:480px){
+            h1{font-size:1.1rem}
+            .section-title{font-size:1.1rem}
+            .card-img{height:130px;}
+        }
+
+
+        /* ----------- POPUP CONTACT MODAL ---------- */
+
+        .modal-bg{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.55);
+            display:none;
+            align-items:center;
+            justify-content:center;
+            z-index:1000;
+            animation:fade .25s ease;
+        }
+
+        @keyframes fade{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+
+        .modal-box{
+            background:#fff;
+            padding:20px;
+            border-radius:14px;
+            max-width:360px;
+            width:92%;
+            box-shadow:0 12px 30px rgba(0,0,0,0.25);
+            animation:pop .25s ease;
+        }
+
+        @keyframes pop{
+            from{transform:scale(0.85); opacity:0;}
+            to{transform:scale(1); opacity:1;}
+        }
+
+        .modal-close{
+            float:right;
+            background:none;
+            border:none;
+            font-size:1.4rem;
+            cursor:pointer;
+            color:#555;
+        }
+
+        .modal-box h2{
+            margin-top:6px;
+            font-size:1.2rem;
+            color:var(--accent-2);
+        }
+
+        .modal-box p{
+            line-height:1.5;
+            color:#444;
+        }
+
+        .contact-link{
+            color:var(--accent-2);
+            font-weight:600;
+            text-decoration:none;
+        }
+
+        .qr{
+            width: 100%;
+            height: 120px;
+            display:flex;
+            gap:10px;
+            margin-top:12px;
+            justify-content:center;
+        }
+    </style>
+</head>
+
+<body>
+<!-- ---------------- HEADER ---------------- -->
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="logo">
+                <img src="image/tunnel_logo.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius)">
+            </div>
+            <div>
+                <h1>Tunnel Urban Retreat</h1>
+                <div class="tag">Relaxation • Rejuvenation • Renewal</div>
+               
+            </div>
+        </div>
+
+        <nav>
+            <button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Services</button>
+            <button class="btn" onclick="document.getElementById('beauty-essentials').scrollIntoView({behavior:'smooth'})">Beauty</button>
+            <button class="btn" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">Packages</button>
+
+            <!-- Contact button now opens popup -->
+            <button class="cta" onclick="openModal()">Contact Us</button>
+        </nav>
+    </div>
+</header>
+
+
+
+<!-- ------------- MAIN CONTENT ---------------- -->
+<main>
+
+    <section id="services">
+        <h3 class="section-title">Massage Therapies</h3>
+
+        <div class="grid">
+
+            <div class="card">
+                <img src="image/Khmer Traditional.jpg" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Traditional Khmer Massage</div>
+                    <div class="description">Traditional non-oil deep & relaxing style.</div>
+                    <div class="price">60m — $15 · 90m — $20</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image/ScentAsia.jpg" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Scent of Asia (Oil Massage)</div>
+                    <div class="description">Relaxing aroma-oil massage with medium pressure.</div>
+                    <div class="price">60m — $20 · 90m — $27</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image/FootMassage.jpg" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Foot Massage</div>
+                    <div class="description">Reflexology to restore energy & circulation.</div>
+                    <div class="price">60m — $16 · 90m — $25</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image/HeadNeck.jpg" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Head • Neck • Back</div>
+                    <div class="description">Perfect for stress & tension relief.</div>
+                    <div class="price">60m — $20 · 90m — $27</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image/FourHand.jpg" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">4-Hand Massage</div>
+                    <div class="description">Two therapists working in harmony.</div>
+                    <div class="price">60m — $38 · 90m — $48</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image/Compress.jpg" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Hot Herbal Compress</div>
+                    <div class="description">Warm herbal treatment for deep relaxation.</div>
+                    <div class="price">90m — $35 · 120m — $40</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image/Scrub.png" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Khmer Scrub Massage</div>
+                    <div class="description">Ginger • tamarind • honey • coconut/coffee lotion.</div>
+                    <div class="price">45m — $28</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- BEAUTY SECTION -->
+    <section id="beauty-essentials">
+        <h3 class="section-title">Beauty Treatment</h3>
+
+        <div class="beauty">
+
+            <div class="card">
+                <img src="image/Facial.jpg" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Facial</div>
+                    <div class="description">Natural cleansing facial treatment.</div>
+                    <div class="price">60m — $20</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image/Mainicure.jpg" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Manicure / Pedicure</div>
+                    <div class="description">Nail care & relaxation.</div>
+                    <div class="price">60m — $18</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- PACKAGES -->
+    <section id="packages">
+        <h3 class="section-title">Spa Packages</h3>
+
+        <div class="packages">
+
+            <div class="card">
+                <img src="image/Package.jpeg" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Angkor Serenity</div>
+                    <div class="description">Body scrub • oil massage • natural facial.</div>
+                    <div class="price">150m — $50</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image/package2.png" class="card-img">
+                <div class="card-body">
+                    <div class="card-title">Revitalize Experience</div>
+                    <div class="description">Scrub • wrap • full body oil massage.</div>
+                    <div class="price">120m — $45</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<!-- ---------------- POPUP CONTACT MODAL ---------------- -->
+<div class="modal-bg" id="contactModal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal(event)">×</button>
+        <h2>Contact Information</h2>
+        <p><strong>Phone:</strong> <a href="tel:+855762775343" class="contact-link">+855 76 277 5343</a> / <a href="tel:+85511296243" class="contact-link">+855 11 296 243 / </a></p>
+        <p><strong>Email:</strong> <a href="tunnelurbanretreat.com" class="contact-link">tunnelurbanretreat@gmail.com</a></p>
+         <p><strong>WhatsApp :</strong> <a href="#" class="contact-link">tunnelurbanreate@gmail.com</a></p>
+        <p><strong>Location:</strong><br><a href="https://maps.app.goo.gl/4yEcggLdvXdFpTHC9?g_st=com.google.maps.preview.copy" target="_blank" class="contact-link">Street 82, Vihear Chen, Svay Dankum, Siem Reap City, Kingdom of Cambodia</a></p>
+        <p><strong>Hours:</strong><br>Monday – Sunday, 9:00 AM – 10:00 PM</p>
+        <div class="qr">
+            <img src="image/WhatApp.jpg" alt="" > 
+            <img src="image/telegramQR.png" alt="">
+        </div>
+        
+    </div>
+</div>
+
+<footer>
+    &copy; 2024 Tunnel Urban Retreat. All rights reserved. <br>
+     <a href="https://maps.app.goo.gl/4yEcggLdvXdFpTHC9?g_st=com.google.maps.preview.copy" target="_blank" class="contact-link">Address: Street 82, Vihear Chen, Svay Dankum, Siem Reap City, Kingdom of Cambodia</a>
+</footer>
+
+<!-- ---------------- SCRIPTS ---------------- -->
+<script>
+    function openModal(){
+        document.getElementById("contactModal").style.display="flex";
+    }
+
+    function closeModal(e){
+        document.getElementById("contactModal").style.display="none";
+    }
+</script>
+
+</body>
+</html>
+
